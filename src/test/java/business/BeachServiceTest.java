@@ -1,6 +1,6 @@
-package com.smartbeach.business;
+package business;
 
-import com.smartbeach.data.Beach;
+import data.Beach;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 

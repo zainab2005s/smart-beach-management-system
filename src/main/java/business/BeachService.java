@@ -1,7 +1,7 @@
-package com.smartbeach.business;
+package business;
 
-import com.smartbeach.data.Beach;
-import com.smartbeach.data.BeachRepository;
+import data.Beach;
+import data.BeachRepository;
 import java.util.List;
  //طبقة الأعمال (Business Logic Layer)
 // تقوم بمعالجة طلبات عرض الشواطئ والتأكد من صحتها.

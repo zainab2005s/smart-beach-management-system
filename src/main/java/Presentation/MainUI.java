@@ -1,7 +1,7 @@
-package com.smartbeach.Presentation;
+package Presentation;
 
-import com.smartbeach.business.BeachService;
-import com.smartbeach.data.Beach;
+import business.BeachService;
+import data.Beach;
 import java.util.List;
 import java.util.Scanner;
 

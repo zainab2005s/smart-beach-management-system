@@ -1,4 +1,4 @@
-package com.smartbeach.data;
+package data;
 
 import org.junit.jupiter.api.Test;
 import java.util.List;

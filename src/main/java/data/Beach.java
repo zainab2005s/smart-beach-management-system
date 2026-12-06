@@ -1,4 +1,4 @@
-package com.smartbeach.data;
+package data;
 // يمثل هذا الكلاس بيانات الشاطئ مع محاكاة التحديث التلقائي للحالة بناء على الحساسات (IoT Simulation)
  
 public class Beach {
