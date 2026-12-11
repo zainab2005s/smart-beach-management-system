@@ -1,4 +1,4 @@
-package randoop;
+package randoop.viewrandoop;
 
 import org.junit.FixMethodOrder;
 import org.junit.Test;

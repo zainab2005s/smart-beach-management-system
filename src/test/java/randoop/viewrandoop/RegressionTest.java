@@ -1,10 +1,10 @@
-package randoop;
+package randoop.viewrandoop;
 
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
-@Suite.SuiteClasses({ RegressionTest0.class })
+@Suite.SuiteClasses({ RegressionTest.class })
 public class RegressionTest {
 }
 
