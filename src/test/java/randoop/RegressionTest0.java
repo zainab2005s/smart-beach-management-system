@@ -1,0 +1,719 @@
+package randoop;
+
+import org.junit.FixMethodOrder;
+import org.junit.Test;
+import org.junit.runners.MethodSorters;
+
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class RegressionTest0 {
+
+    public static boolean debug = false;
+
+    public void assertBooleanArrayEquals(boolean[] expectedArray, boolean[] actualArray) {
+        if (expectedArray.length != actualArray.length) {
+            throw new AssertionError("Array lengths differ: " + expectedArray.length + " != " + actualArray.length);
+        }
+        for (int i = 0; i < expectedArray.length; i++) {
+            if (expectedArray[i] != actualArray[i]) {
+                throw new AssertionError("Arrays differ at index " + i + ": " + expectedArray[i] + " != " + actualArray[i]);
+            }
+        }
+    }
+
+    @Test
+    public void test01() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test01");
+        data.Beach beach = new data.Beach("Algiers Beach", "Algiers", 25, 120);
+        org.junit.Assert.assertEquals("Algiers Beach", beach.getName());
+        org.junit.Assert.assertEquals("Algiers", beach.getLocation());
+        org.junit.Assert.assertEquals(25, beach.getTemperature());
+        org.junit.Assert.assertEquals(120, beach.getVisitorCount());
+    }
+
+    @Test
+    public void test02() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test02");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getTemperature();
+        java.lang.String str7 = beach4.getName();
+        java.lang.String str8 = beach4.getLocation();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "" + "'", str7, "");
+        org.junit.Assert.assertEquals("'" + str8 + "' != '" + "hi!" + "'", str8, "hi!");
+    }
+
+    @Test
+    public void test03() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test03");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        java.lang.Class<?> wildcardClass2 = beachList1.getClass();
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNotNull(wildcardClass2);
+    }
+
+    @Test
+    public void test04() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test04");
+        business.BeachService beachService0 = new business.BeachService();
+        data.Beach beach2 = beachService0.getBeachDetails("hi!");
+        java.lang.Class<?> wildcardClass3 = beachService0.getClass();
+        org.junit.Assert.assertNull(beach2);
+        org.junit.Assert.assertNotNull(wildcardClass3);
+    }
+
+    @Test
+    public void test05() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test05");
+        business.BeachService beachService0 = new business.BeachService();
+        data.Beach beach2 = beachService0.getBeachDetails("");
+        try {
+            java.lang.Class<?> wildcardClass3 = beach2.getClass();
+            org.junit.Assert.fail("Expected exception of type java.lang.NullPointerException; message: Cannot invoke \"Object.getClass()\" because \"<parameter1>\" is null");
+        } catch (java.lang.NullPointerException e) {
+            // Expected exception.
+        }
+        org.junit.Assert.assertNull(beach2);
+    }
+
+    @Test
+    public void test06() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test06");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.Class<?> wildcardClass5 = beach4.getClass();
+        org.junit.Assert.assertNotNull(wildcardClass5);
+    }
+
+    @Test
+    public void test07() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test07");
+        data.Beach beach4 = new data.Beach("hi!", "", (int) (short) -1, (int) ' ');
+        java.lang.Class<?> wildcardClass5 = beach4.getClass();
+        org.junit.Assert.assertNotNull(wildcardClass5);
+    }
+
+    @Test
+    public void test08() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test08");
+        business.BeachService beachService0 = new business.BeachService();
+        data.Beach beach2 = beachService0.getBeachDetails("hi!");
+        try {
+            java.lang.Class<?> wildcardClass3 = beach2.getClass();
+            org.junit.Assert.fail("Expected exception of type java.lang.NullPointerException; message: Cannot invoke \"Object.getClass()\" because \"<parameter1>\" is null");
+        } catch (java.lang.NullPointerException e) {
+            // Expected exception.
+        }
+        org.junit.Assert.assertNull(beach2);
+    }
+
+    @Test
+    public void test09() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test09");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getTemperature();
+        java.lang.Class<?> wildcardClass7 = beach4.getClass();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertNotNull(wildcardClass7);
+    }
+
+    @Test
+    public void test10() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test10");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        java.lang.String str6 = beach4.getName();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "" + "'", str6, "");
+    }
+
+    @Test
+    public void test11() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test11");
+        data.Beach beach4 = new data.Beach("", "hi!", 1, 1);
+        org.junit.Assert.assertEquals("", beach4.getName());
+        org.junit.Assert.assertEquals("hi!", beach4.getLocation());
+        org.junit.Assert.assertEquals(1, beach4.getTemperature());
+        org.junit.Assert.assertEquals(1, beach4.getVisitorCount());
+    }
+
+    @Test
+    public void test12() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test12");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        java.util.List<data.Beach> beachList2 = beachRepository0.getBeachesList();
+        data.Beach beach4 = beachRepository0.findBeachByName("");
+        data.Beach beach6 = beachRepository0.findBeachByName("hi!");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNotNull(beachList2);
+        org.junit.Assert.assertFalse(beachList1.isEmpty());
+        org.junit.Assert.assertEquals(beachList1.size(), beachList2.size());
+        org.junit.Assert.assertNull(beach4);
+        org.junit.Assert.assertNull(beach6);
+    }
+
+    @Test
+    public void test13() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test13");
+        data.Beach beach4 = new data.Beach("", "Open / Very Sunny & Hot", (int) ' ', 1);
+        org.junit.Assert.assertEquals("", beach4.getName());
+        org.junit.Assert.assertEquals("Open / Very Sunny & Hot", beach4.getLocation());
+        org.junit.Assert.assertEquals(32, beach4.getTemperature());
+        org.junit.Assert.assertEquals(1, beach4.getVisitorCount());
+    }
+
+    @Test
+    public void test14() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test14");
+        data.Beach beach4 = new data.Beach("", "hi!", 100, (int) (byte) 1);
+        java.lang.String str5 = beach4.getLocation();
+        int int6 = beach4.getVisitorCount();
+        int int7 = beach4.getTemperature();
+        java.lang.Class<?> wildcardClass8 = beach4.getClass();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 1 + "'", int6 == 1);
+        org.junit.Assert.assertTrue("'" + int7 + "' != '" + 100 + "'", int7 == 100);
+        org.junit.Assert.assertNotNull(wildcardClass8);
+    }
+
+    @Test
+    public void test15() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test15");
+        data.Beach beach4 = new data.Beach("hi!", "", (int) (short) 10, (int) (short) 0);
+        int int5 = beach4.getTemperature();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 10 + "'", int5 == 10);
+    }
+
+    @Test
+    public void test16() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test16");
+        data.Beach beach4 = new data.Beach("", "hi!", 100, (int) (byte) 1);
+        java.lang.String str5 = beach4.getLocation();
+        int int6 = beach4.getVisitorCount();
+        java.lang.String str7 = beach4.getName();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 1 + "'", int6 == 1);
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "" + "'", str7, "");
+    }
+
+    @Test
+    public void test17() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test17");
+        data.Beach beach4 = new data.Beach("hi!", "", (int) (short) -1, (int) ' ');
+        java.lang.String str5 = beach4.getLocation();
+        int int6 = beach4.getTemperature();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + (-1) + "'", int6 == (-1));
+    }
+
+    @Test
+    public void test18() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test18");
+        business.BeachService beachService0 = new business.BeachService();
+        java.util.List<data.Beach> beachList1 = beachService0.viewAvailableBeaches();
+        data.Beach beach3 = beachService0.getBeachDetails("hi!");
+        data.Beach beach5 = beachService0.getBeachDetails("");
+        data.Beach beach7 = beachService0.getBeachDetails("");
+        data.Beach beach9 = beachService0.getBeachDetails("hi!");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNull(beach5);
+        org.junit.Assert.assertNull(beach7);
+        org.junit.Assert.assertNull(beach9);
+    }
+
+    @Test
+    public void test19() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test19");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getStatus();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "Open / Very Sunny & Hot" + "'", str5, "Open / Very Sunny & Hot");
+    }
+
+    @Test
+    public void test20() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test20");
+        data.Beach beach4 = new data.Beach("", "Open / Very Sunny & Hot", (int) (short) 1, 0);
+    }
+
+    @Test
+    public void test21() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test21");
+        business.BeachService beachService0 = new business.BeachService();
+        java.util.List<data.Beach> beachList1 = beachService0.viewAvailableBeaches();
+        data.Beach beach3 = beachService0.getBeachDetails("hi!");
+        data.Beach beach5 = beachService0.getBeachDetails("Open / Very Sunny & Hot");
+        data.Beach beach7 = beachService0.getBeachDetails("hi!");
+        java.util.List<data.Beach> beachList8 = beachService0.viewAvailableBeaches();
+        data.Beach beach10 = beachService0.getBeachDetails("");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNull(beach5);
+        org.junit.Assert.assertNull(beach7);
+        org.junit.Assert.assertNotNull(beachList8);
+        org.junit.Assert.assertNull(beach10);
+    }
+
+    @Test
+    public void test22() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test22");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        java.util.List<data.Beach> beachList2 = beachRepository0.getBeachesList();
+        java.util.List<data.Beach> beachList3 = beachRepository0.getBeachesList();
+        java.lang.Class<?> wildcardClass4 = beachList3.getClass();
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNotNull(beachList2);
+        org.junit.Assert.assertNotNull(beachList3);
+        org.junit.Assert.assertNotNull(wildcardClass4);
+    }
+
+    @Test
+    public void test23() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test23");
+        data.Beach beach4 = new data.Beach("", "hi!", 0, (int) (short) -1);
+        int int5 = beach4.getVisitorCount();
+        int int6 = beach4.getVisitorCount();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + (-1) + "'", int5 == (-1));
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + (-1) + "'", int6 == (-1));
+    }
+
+    @Test
+    public void test24() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test24");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        data.Beach beach2 = beachRepository0.findBeachByName("");
+        data.Beach beach4 = beachRepository0.findBeachByName("");
+        data.Beach beach6 = beachRepository0.findBeachByName("Open / Very Sunny & Hot");
+        java.util.List<data.Beach> beachList7 = beachRepository0.getBeachesList();
+        org.junit.Assert.assertNull(beach2);
+        org.junit.Assert.assertNull(beach4);
+        org.junit.Assert.assertNull(beach6);
+        org.junit.Assert.assertNotNull(beachList7);
+    }
+
+    @Test
+    public void test25() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test25");
+        data.Beach beach4 = new data.Beach("hi!", "Open / Ideal Weather", (int) ' ', (int) ' ');
+        int int5 = beach4.getTemperature();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 32 + "'", int5 == 32);
+    }
+
+    @Test
+    public void test26() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test26");
+        data.Beach beach4 = new data.Beach("", "Open / Very Sunny & Hot", 97, (int) (short) 100);
+    }
+
+    @Test
+    public void test27() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test27");
+        data.Beach beach4 = new data.Beach("", "hi!", 100, (int) (byte) 1);
+        java.lang.String str5 = beach4.getLocation();
+        java.lang.String str6 = beach4.getLocation();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "hi!" + "'", str6, "hi!");
+    }
+
+    @Test
+    public void test28() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test28");
+        business.BeachService beachService0 = new business.BeachService();
+        data.Beach beach2 = beachService0.getBeachDetails("");
+        java.util.List<data.Beach> beachList3 = beachService0.viewAvailableBeaches();
+        java.util.List<data.Beach> beachList4 = beachService0.viewAvailableBeaches();
+        org.junit.Assert.assertNull(beach2);
+        org.junit.Assert.assertNotNull(beachList3);
+        org.junit.Assert.assertNotNull(beachList4);
+    }
+
+    @Test
+    public void test29() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test29");
+        data.Beach beach4 = new data.Beach("", "hi!", 100, (int) (byte) 1);
+        java.lang.String str5 = beach4.getLocation();
+        java.lang.String str6 = beach4.getName();
+        java.lang.String str7 = beach4.getLocation();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "" + "'", str6, "");
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "hi!" + "'", str7, "hi!");
+    }
+
+    @Test
+    public void test30() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test30");
+        data.Beach beach4 = new data.Beach("", "hi!", 0, (int) (short) -1);
+        java.lang.String str5 = beach4.getLocation();
+        java.lang.String str6 = beach4.getLocation();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "hi!" + "'", str6, "hi!");
+    }
+
+    @Test
+    public void test31() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test31");
+        data.Beach beach4 = new data.Beach("Open / Ideal Weather", "", (int) (byte) -1, 97);
+    }
+
+    @Test
+    public void test32() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test32");
+        data.Beach beach4 = new data.Beach("hi!", "Open / Ideal Weather", 100, (int) (byte) 0);
+    }
+
+    @Test
+    public void test33() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test33");
+        data.Beach beach4 = new data.Beach("Open / Very Sunny & Hot", "Open / Ideal Weather", 10, 32);
+    }
+
+    @Test
+    public void test34() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test34");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        java.util.List<data.Beach> beachList2 = beachRepository0.getBeachesList();
+        data.Beach beach4 = beachRepository0.findBeachByName("");
+        java.util.List<data.Beach> beachList5 = beachRepository0.getBeachesList();
+        data.Beach beach7 = beachRepository0.findBeachByName("");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNotNull(beachList2);
+        org.junit.Assert.assertNull(beach4);
+        org.junit.Assert.assertNotNull(beachList5);
+        org.junit.Assert.assertNull(beach7);
+    }
+
+    @Test
+    public void test35() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test35");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        int int5 = beach4.getTemperature();
+        java.lang.String str6 = beach4.getName();
+        int int7 = beach4.getTemperature();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 97 + "'", int5 == 97);
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "" + "'", str6, "");
+        org.junit.Assert.assertTrue("'" + int7 + "' != '" + 97 + "'", int7 == 97);
+    }
+
+    @Test
+    public void test36() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test36");
+        data.Beach beach4 = new data.Beach("", "hi!", 0, (int) (short) -1);
+        int int5 = beach4.getTemperature();
+        int int6 = beach4.getVisitorCount();
+        java.lang.String str7 = beach4.getStatus();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 0 + "'", int5 == 0);
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + (-1) + "'", int6 == (-1));
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "Open / Ideal Weather" + "'", str7, "Open / Ideal Weather");
+    }
+
+    @Test
+    public void test37() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test37");
+        business.BeachService beachService0 = new business.BeachService();
+        java.util.List<data.Beach> beachList1 = beachService0.viewAvailableBeaches();
+        data.Beach beach3 = beachService0.getBeachDetails("hi!");
+        data.Beach beach5 = beachService0.getBeachDetails("");
+        java.util.List<data.Beach> beachList6 = beachService0.viewAvailableBeaches();
+        data.Beach beach8 = beachService0.getBeachDetails("");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNull(beach5);
+        org.junit.Assert.assertNotNull(beachList6);
+        org.junit.Assert.assertNull(beach8);
+    }
+
+    @Test
+    public void test38() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test38");
+        data.Beach beach4 = new data.Beach("hi!", "Open / Ideal Weather", 0, 97);
+    }
+
+    @Test
+    public void test39() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test39");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        int int5 = beach4.getTemperature();
+        java.lang.String str6 = beach4.getName();
+        java.lang.Class<?> wildcardClass7 = beach4.getClass();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 97 + "'", int5 == 97);
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "" + "'", str6, "");
+        org.junit.Assert.assertNotNull(wildcardClass7);
+    }
+
+    @Test
+    public void test40() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test40");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getTemperature();
+        int int7 = beach4.getVisitorCount();
+        java.lang.String str8 = beach4.getName();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertTrue("'" + int7 + "' != '" + 97 + "'", int7 == 97);
+        org.junit.Assert.assertEquals("'" + str8 + "' != '" + "" + "'", str8, "");
+    }
+
+    @Test
+    public void test41() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test41");
+        data.Beach beach4 = new data.Beach("", "hi!", 100, (int) (byte) 1);
+        java.lang.String str5 = beach4.getLocation();
+        int int6 = beach4.getVisitorCount();
+        int int7 = beach4.getVisitorCount();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "hi!" + "'", str5, "hi!");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 1 + "'", int6 == 1);
+        org.junit.Assert.assertTrue("'" + int7 + "' != '" + 1 + "'", int7 == 1);
+    }
+
+    @Test
+    public void test42() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test42");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        data.Beach beach3 = beachRepository0.findBeachByName("hi!");
+        java.util.List<data.Beach> beachList4 = beachRepository0.getBeachesList();
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNotNull(beachList4);
+    }
+
+    @Test
+    public void test43() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test43");
+        data.Beach beach4 = new data.Beach("", "hi!", 0, (int) (short) -1);
+        int int5 = beach4.getTemperature();
+        java.lang.String str6 = beach4.getStatus();
+        java.lang.String str7 = beach4.getName();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 0 + "'", int5 == 0);
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "Open / Ideal Weather" + "'", str6, "Open / Ideal Weather");
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "" + "'", str7, "");
+    }
+
+    @Test
+    public void test44() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test44");
+        data.Beach beach4 = new data.Beach("", "hi!", 32, 1);
+        int int5 = beach4.getTemperature();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 32 + "'", int5 == 32);
+    }
+
+    @Test
+    public void test45() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test45");
+        business.BeachService beachService0 = new business.BeachService();
+        java.util.List<data.Beach> beachList1 = beachService0.viewAvailableBeaches();
+        java.util.List<data.Beach> beachList2 = beachService0.viewAvailableBeaches();
+        java.lang.Class<?> wildcardClass3 = beachList2.getClass();
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNotNull(beachList2);
+        org.junit.Assert.assertNotNull(wildcardClass3);
+    }
+
+    @Test
+    public void test46() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test46");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getVisitorCount();
+        java.lang.String str7 = beach4.getName();
+        int int8 = beach4.getTemperature();
+        java.lang.String str9 = beach4.getLocation();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "" + "'", str7, "");
+        org.junit.Assert.assertTrue("'" + int8 + "' != '" + 97 + "'", int8 == 97);
+        org.junit.Assert.assertEquals("'" + str9 + "' != '" + "hi!" + "'", str9, "hi!");
+    }
+
+    @Test
+    public void test47() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test47");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        int int5 = beach4.getTemperature();
+        int int6 = beach4.getTemperature();
+        org.junit.Assert.assertTrue("'" + int5 + "' != '" + 97 + "'", int5 == 97);
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+    }
+
+    @Test
+    public void test48() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test48");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        data.Beach beach2 = beachRepository0.findBeachByName("");
+        data.Beach beach4 = beachRepository0.findBeachByName("");
+        data.Beach beach6 = beachRepository0.findBeachByName("hi!");
+        java.util.List<data.Beach> beachList7 = beachRepository0.getBeachesList();
+        org.junit.Assert.assertNull(beach2);
+        org.junit.Assert.assertNull(beach4);
+        org.junit.Assert.assertNull(beach6);
+        org.junit.Assert.assertNotNull(beachList7);
+    }
+
+    @Test
+    public void test49() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test49");
+        data.Beach beach4 = new data.Beach("Open / Very Sunny & Hot", "hi!", (-1), (int) 'a');
+    }
+
+    @Test
+    public void test50() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test50");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getTemperature();
+        java.lang.String str7 = beach4.getStatus();
+        int int8 = beach4.getVisitorCount();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "Open / Very Sunny & Hot" + "'", str7, "Open / Very Sunny & Hot");
+        org.junit.Assert.assertTrue("'" + int8 + "' != '" + 97 + "'", int8 == 97);
+    }
+
+    @Test
+    public void test51() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test51");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        java.util.List<data.Beach> beachList1 = beachRepository0.getBeachesList();
+        data.Beach beach3 = beachRepository0.findBeachByName("");
+        data.Beach beach5 = beachRepository0.findBeachByName("");
+        java.util.List<data.Beach> beachList6 = beachRepository0.getBeachesList();
+        java.util.List<data.Beach> beachList7 = beachRepository0.getBeachesList();
+        data.Beach beach9 = beachRepository0.findBeachByName("Open / Very Sunny & Hot");
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNull(beach5);
+        org.junit.Assert.assertNotNull(beachList6);
+        org.junit.Assert.assertNotNull(beachList7);
+        org.junit.Assert.assertNull(beach9);
+    }
+
+    @Test
+    public void test52() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test52");
+        data.BeachRepository beachRepository0 = new data.BeachRepository();
+        data.Beach beach2 = beachRepository0.findBeachByName("hi!");
+        org.junit.Assert.assertNull(beach2);
+    }
+
+    @Test
+    public void test53() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test53");
+        data.Beach beach4 = new data.Beach("", "hi!", (int) 'a', (int) 'a');
+        java.lang.String str5 = beach4.getName();
+        int int6 = beach4.getTemperature();
+        java.lang.String str7 = beach4.getName();
+        java.lang.String str8 = beach4.getName();
+        int int9 = beach4.getTemperature();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertTrue("'" + int6 + "' != '" + 97 + "'", int6 == 97);
+        org.junit.Assert.assertEquals("'" + str7 + "' != '" + "" + "'", str7, "");
+        org.junit.Assert.assertEquals("'" + str8 + "' != '" + "" + "'", str8, "");
+        org.junit.Assert.assertTrue("'" + int9 + "' != '" + 97 + "'", int9 == 97);
+    }
+
+    @Test
+    public void test54() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test54");
+        data.Beach beach4 = new data.Beach("Open / Ideal Weather", "Open / Very Sunny & Hot", 0, (int) (byte) 1);
+    }
+
+    @Test
+    public void test55() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test55");
+        business.BeachService beachService0 = new business.BeachService();
+        data.Beach beach2 = beachService0.getBeachDetails("");
+        data.Beach beach4 = beachService0.getBeachDetails("");
+        org.junit.Assert.assertNull(beach2);
+        org.junit.Assert.assertNull(beach4);
+    }
+
+    @Test
+    public void test56() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test56");
+        data.Beach beach4 = new data.Beach("hi!", "", (int) (short) -1, (int) ' ');
+        java.lang.String str5 = beach4.getLocation();
+        java.lang.String str6 = beach4.getName();
+        org.junit.Assert.assertEquals("'" + str5 + "' != '" + "" + "'", str5, "");
+        org.junit.Assert.assertEquals("'" + str6 + "' != '" + "hi!" + "'", str6, "hi!");
+    }
+
+    @Test
+    public void test57() throws Throwable {
+        if (debug)
+            System.out.format("%n%s%n", "RegressionTest0.test57");
+        business.BeachService beachService0 = new business.BeachService();
+        java.util.List<data.Beach> beachList1 = beachService0.viewAvailableBeaches();
+        data.Beach beach3 = beachService0.getBeachDetails("hi!");
+        data.Beach beach5 = beachService0.getBeachDetails("");
+        java.util.List<data.Beach> beachList6 = beachService0.viewAvailableBeaches();
+        java.util.List<data.Beach> beachList7 = beachService0.viewAvailableBeaches();
+        org.junit.Assert.assertNotNull(beachList1);
+        org.junit.Assert.assertNull(beach3);
+        org.junit.Assert.assertNull(beach5);
+        org.junit.Assert.assertNotNull(beachList6);
+        org.junit.Assert.assertNotNull(beachList7);
+    }
+}
