@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p out
           find src -name "*.java" > sources.txt
-          javac -encoding UTF-8 -d out @sources.txt
+          javac -encoding UTF-8 -cp "lib/junit.jar" -d out @sources.txt
           find test -name "*.java" > tests.txt
           javac -encoding UTF-8 -cp "out:lib/junit.jar" -d out @tests.txt
       - name: Run JUnit tests
