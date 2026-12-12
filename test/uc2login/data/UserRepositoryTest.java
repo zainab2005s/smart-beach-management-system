@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import uc2login.data.User;
+import uc2login.data.Role;
 import uc2login.data.UserRepository;
 
 public class UserRepositoryTest {
@@ -12,10 +13,11 @@ public class UserRepositoryTest {
     @Test
     void registeredVisitorCanBeFound() {
         UserRepository beachRecords = new UserRepository();
+
         User visitor = new User(
             "visitor@smartbeach.com",
             "visitorHash123",
-            "Visitor"
+            Role.VISITOR
         );
 
         beachRecords.addUser(visitor);
@@ -24,7 +26,7 @@ public class UserRepositoryTest {
 
         assertNotNull(result);
         assertEquals("visitor@smartbeach.com", result.getEmail());
-        assertEquals("Visitor", result.getRole());
+        assertEquals(Role.VISITOR, result.getRole());
     }
 
     @Test
@@ -38,12 +40,22 @@ public class UserRepositoryTest {
     void addedUsersAreStoredSeparately() {
         UserRepository beachRecords = new UserRepository();
 
-        beachRecords.addUser(new User("visitor@smartbeach.com", "hash111", "Visitor"));
-        beachRecords.addUser(new User("admin@smartbeach.com", "hash222", "Admin"));
+        beachRecords.addUser(
+            new User("visitor@smartbeach.com", "hash111", Role.VISITOR)
+        );
 
-        assertEquals("Visitor",
-            beachRecords.findByEmail("visitor@smartbeach.com").getRole());
-        assertEquals("Admin",
-            beachRecords.findByEmail("admin@smartbeach.com").getRole());
+        beachRecords.addUser(
+            new User("admin@smartbeach.com", "hash222", Role.ADMIN)
+        );
+
+        assertEquals(
+            Role.VISITOR,
+            beachRecords.findByEmail("visitor@smartbeach.com").getRole()
+        );
+
+        assertEquals(
+            Role.ADMIN,
+            beachRecords.findByEmail("admin@smartbeach.com").getRole()
+        );
     }
 }
