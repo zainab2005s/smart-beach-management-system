@@ -1,3 +1,4 @@
+
 package uc2login.data;
 
 /**
@@ -6,14 +7,14 @@ package uc2login.data;
  */
 public class User {
 
-private final String email;
-private final String passwordHash;
-private final String role;
+    private final String email;
+    private final String passwordHash;
+    private final Role role;
 
     /**
      * Creates a user with authentication information.
      */
-    public User(String email, String passwordHash, String role) {
+    public User(String email, String passwordHash, Role role) {
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
@@ -30,7 +31,7 @@ private final String role;
     }
 
     /** Returns the user's role in the system. */
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 }
