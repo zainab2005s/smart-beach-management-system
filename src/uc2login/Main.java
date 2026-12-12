@@ -1,5 +1,7 @@
+
 package uc2login;
 
+import uc2login.data.Role;
 import uc2login.business.AuthenticationService;
 import uc2login.business.PasswordUtils;
 import uc2login.data.User;
@@ -26,7 +28,7 @@ public class Main {
         User testUser = new User(
                 "visitor@smartbeach.com",
                 PasswordUtils.hashPassword("Beach123!"),
-                "Visitor"
+                Role.VISITOR
         );
 
         // Store the demonstration account.
