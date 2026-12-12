@@ -3,7 +3,7 @@ package test.uc2login.business;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
+import uc2login.data.Role;
 import uc2login.business.AuthenticationService;
 import uc2login.business.PasswordUtils;
 import uc2login.data.User;
@@ -16,10 +16,10 @@ public class AuthenticationServiceTest {
         String securePassword = PasswordUtils.hashPassword("Beach123!");
 
         records.addUser(new User(
-            "visitor@smartbeach.com",
-            securePassword,
-            "Visitor"
-        ));
+    "visitor@smartbeach.com",
+    securePassword,
+    Role.VISITOR
+));
 
         return new AuthenticationService(records);
     }
