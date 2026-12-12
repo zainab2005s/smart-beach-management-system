@@ -4,10 +4,22 @@
 The objective of this review is to evaluate another team member's code and suggest improvements to its correctness, readability, and maintainability.
 
 ## 2. Review Assignment
-- Reviewer: Marwa
-- Code Author: Hanin Alsudani
-- Pull Request: #6
-- Repository: smart-beach-management-system
+
+The team consists of three members:
+
+1. Marwa Nabeel Salem
+   - Reviewer: Hanin's code.
+   - Pull Request: #6
+
+2. Zainab Mohamed Saeed
+   - Reviewer: Marwa's code.
+   - Pull Request: #7
+
+3. Hanin Abdulhakeem Mohamed
+   - Reviewer: Zainab's code.
+   - Pull Request: #8
+
+Repository: smart-beach-management-system
 
 ## 3. Review Scope
 The review will focus on:
@@ -26,7 +38,21 @@ The review will focus on:
 6. Confirm that the requested changes have been addressed.
 
 ## 5. Documentation
-The review process will be documented using GitHub Pull Request comments and screen recordings.
+
+Each team member must submit the following deliverables:
+
+1. Review Plan:
+   - A document describing the code review assignment and process.
+
+2. Review Made Video:
+   - A screen recording showing the review of another student's code.
+   - The video must show the comments and suggested improvements.
+
+3. Review Received Video:
+   - A screen recording showing the review received from another team member.
+   - The video must show the changes made to the student's code and how they were verified.
+
+All three deliverables (Review Plan, Review Made Video, and Review Received Video) must be submitted individually by each student through Blackboard.
 
 ## 6. Expected Outcome
 Improve code quality through constructive feedback, collaboration, and verification.
