@@ -1,0 +1,50 @@
+# Phase VI - Code Review Plan
+
+## 1. Objective
+
+Evaluate a teammate's code and suggest improvements to its correctness, readability, and maintainability.
+
+## 2. Review Assignment
+
+- Reviewer: Zainab
+
+- Code Author: Marwa
+
+- Pull Request: #5
+
+- Repository: smart-beach-management-system
+
+## 3. Review Scope
+
+- Code correctness and functionality
+
+- Test cases and assertions
+
+- Exception handling
+
+- Naming conventions and comments
+
+- Code readability and organization
+
+- Possible improvements
+
+## 4. Review Process (GitHub Flow)
+
+1. Create a branch and open a Pull Request.
+
+2. Reviewer examines the code in "Files changed".
+
+3. Reviewer adds comments on the relevant lines.
+
+4. Author applies the changes in new commits.
+
+5. Reviewer checks the updates and approves the PR.
+
+## 5. Documentation
+
+The process is documented using GitHub Pull Request comments and screen recordings (review made, and review received).
+
+## 6. Expected Outcome
+
+Improve code quality through constructive feedback, collaboration, and verification.
+ 
