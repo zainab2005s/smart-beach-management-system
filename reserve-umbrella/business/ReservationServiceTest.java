@@ -15,9 +15,9 @@ public class ReservationServiceTest {
        repository = new ReservationResopsitory();
        service = new ReservationService(repository);
    }
-   /**
-    * to test valid reservation request 
-    */
+   
+    // Tests that a valid reservation request returns no error. 
+    
    @Test
    public void testValidateRequestValid() {
        String error = service.validateRequest(
@@ -27,9 +27,8 @@ public class ReservationServiceTest {
        );
        assertNull(error);
    }
-   /**
-    * to test the validation with empty visitor name
-    */
+   
+//Tests that validateRequest returns an error message when the visitor name is blank.    
    @Test
    public void testValidateRequestBlankName() {
        String error = service.validateRequest(
@@ -91,9 +90,8 @@ public class ReservationServiceTest {
                service.getPrice("Unknown Facility")
        );
    }
-   /**
-    * test creating areservation successfully
-    */
+   
+//Tests that a reservation is created successfully.    
    @Test
    public void testCreateReservation() {
        Reservation res = service.createReservation(
@@ -107,9 +105,8 @@ public class ReservationServiceTest {
        assertEquals(2.0, res.getPrice());
        assertFalse(res.isConfirmed());
    }
-   /**
-    * test successful reservation confiramtion
-    */
+   
+//Tests that a reservation is confirmed successfully when payment succeeds. 
    @Test
    public void testConfirmReservationSuccess() {
        Reservation res = service.createReservation(
@@ -129,13 +126,12 @@ public class ReservationServiceTest {
                )
        );
    }
-   /**
-    * test reservation confirmation when the payment fails
-    */
+   
+    // test reservation confirmation when the payment fails
    @Test
    public void testConfirmReservationFailedPayment() {
        Reservation res = service.createReservation(
-            "Zainab",
+               "Zainab",
                "Bilaj Al Jazayer",
                "2026-12-01",
                "Beach chair"
