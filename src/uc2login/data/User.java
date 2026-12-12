@@ -6,9 +6,9 @@ package uc2login.data;
  */
 public class User {
 
-    private String email;
-    private String passwordHash;
-    private String role;
+private final String email;
+private final String passwordHash;
+private final String role;
 
     /**
      * Creates a user with authentication information.
