@@ -1,146 +1,70 @@
 package business;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import data.ReservationResopsitory;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import presentation.Reservation;
+import data.ReservationResopsitory;
+/**
+* Business layer: validates requests and confirms reservations.
+*/
+public class ReservationService {
 
-import static org.junit.jupiter.api.Assertions.*;
-
-public class ReservationServiceTest {
-
-    private ReservationResopsitory repository;
-    private ReservationService service;
-
-    @BeforeEach
-    public void setUp() {
-        repository = new ReservationResopsitory();
-        service = new ReservationService(repository);
-    }
-
-    // Tests that a valid reservation request returns no error.
-    @Test
-    public void testValidateRequestValid() {
-        String error = service.validateRequest(
-                "Zainab",
-                "Marassi Beach",
-                "2027-12-01"
-        );
-        assertNull(error);
-    }
-
-    // Tests that validateRequest returns an error when the visitor name is blank.
-    @Test
-    public void testValidateRequestBlankName() {
-        String error = service.validateRequest(
-                "",
-                "Marassi Beach",
-                "2099-12-01"
-        );
-        assertEquals("Visitor name is required.", error);
-    }
-
-    // Tests validation with a past date.
-    @Test
-    public void testValidateRequestPastDate() {
-        String error = service.validateRequest(
-                "Zainab",
-                "Marassi Beach",
-                "2020-01-01"
-        );
-        assertEquals(
-                "The reservation date cannot be in the past.",
-                error
-        );
-    }
-
-    // Tests validation with an invalid date format.
-    @Test
-    public void testValidateRequestInvalidDateFormat() {
-        String error = service.validateRequest(
-                "Zainab",
-                "Marassi Beach",
-                "not-a-date"
-        );
-        assertEquals(
-                "Invalid date. Use YYYY-MM-DD.",
-                error
-        );
-    }
-
-    // Tests facility prices.
-    @Test
-    public void testGetPrice() {
-        assertEquals(5.0, service.getPrice("Umbrella near water"));
-        assertEquals(2.0, service.getPrice("Beach chair"));
-        assertEquals(7.0, service.getPrice("Umbrella + two chairs"));
-        assertEquals(-1.0, service.getPrice("Unknown Facility"));
-    }
-
-    // Tests that a reservation is created successfully.
-    @Test
-    public void testCreateReservation() {
-        Reservation res = service.createReservation(
-                "Zainab",
-                "Bilaj Al Jazayer",
-                "2027-12-01",
-                "Beach chair"
-        );
-
-        assertNotNull(res);
-        assertEquals("Zainab", res.getVisitorName());
-        assertEquals(2.0, res.getPrice());
-        assertFalse(res.isConfirmed());
-    }
-
-    // Tests successful reservation confirmation.
-    @Test
-    public void testConfirmReservationSuccess() {
-        Reservation res = service.createReservation(
-                "Zainab",
-                "Bilaj Al Jazayer",
-                "2027-12-01",
-                "Beach chair"
-        );
-
-        assertNotNull(res);
-        boolean confirmed = service.confirmReservation(res, true);
-
-        assertTrue(confirmed);
-        assertTrue(res.isConfirmed());
-
-        assertEquals(
-                4,
-                repository.getAvailableCount(
-                        "Bilaj Al Jazayer",
-                        "Beach chair"
-                )
-        );
-    }
-
-    // Tests reservation confirmation when payment fails.
-    @Test
-    public void testConfirmReservationFailedPayment() {
-        Reservation res = service.createReservation(
-                "Zainab",
-                "Bilaj Al Jazayer",
-                "2027-12-01",
-                "Beach chair"
-        );
-
-        assertNotNull(res);
-        boolean confirmed = service.confirmReservation(res, false);
-
-        assertFalse(confirmed);
-        assertFalse(res.isConfirmed());
-
-        assertEquals(
-                5,
-                repository.getAvailableCount(
-                        "Bilaj Al Jazayer",
-                        "Beach chair"
-                )
-        );
-    }
-}
+   private final ReservationResopsitory repository;
+   public ReservationService(ReservationResopsitory repository) {
+       this.repository = repository;
+   }
+   public String validateRequest(String visitorName, String beach,
+                                 String date) {
+       if (visitorName == null || visitorName.isBlank()) {
+           return "Visitor name is required.";
+       }
+       if (beach == null || beach.isBlank()) {
+           return "Please select a beach.";
+       }
+       try {
+           LocalDate selectedDate = LocalDate.parse(date);
+           if (selectedDate.isBefore(LocalDate.now())) {
+               return "The reservation date cannot be in the past.";
+           }
+       } catch (DateTimeParseException | NullPointerException e) {
+           return "Invalid date. Use YYYY-MM-DD.";
+       }
+       return null;
+   }
+   public double getPrice(String facility) {
+       switch (facility) {
+           case "Umbrella near water": return 5.0;
+           case "Beach chair": return 2.0;
+           case "Umbrella + two chairs": return 7.0;
+           default: return -1.0;
+       }
+   }
+   public int getAvailableCount(String beach, String facility) {
+       return repository.getAvailableCount(beach, facility);
+   }
+   public Reservation createReservation(String visitorName,
+                                        String beach, String date,
+                                        String facility) {
+       if (validateRequest(visitorName, beach, date) != null) {
+           return null;
+       }
+       double price = getPrice(facility);
+       if (price < 0 || getAvailableCount(beach, facility) <= 0) {
+           return null;
+       }
+       return new Reservation(visitorName, beach, date, facility, price);
+   }
+   public boolean confirmReservation(Reservation reservation,
+                                     boolean paymentSuccessful) {
+       if (reservation == null || !paymentSuccessful
+               || reservation.isConfirmed()) {
+           return false;
+       }
+       boolean reserved = repository.reserve(
+               reservation.getBeachName(), reservation.getFacility()
+       );
+       if (reserved) {
+           reservation.setConfirmed(true);
+       }
+       return reserved;
+   }
+}  
