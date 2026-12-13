@@ -1,4 +1,3 @@
-
 package business;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -26,7 +25,7 @@ public class ReservationServiceTest {
         String error = service.validateRequest(
                 "Zainab",
                 "Marassi Beach",
-                "2099-12-01"
+                "2027-12-01"
         );
         assertNull(error);
     }
@@ -85,7 +84,7 @@ public class ReservationServiceTest {
         Reservation res = service.createReservation(
                 "Zainab",
                 "Bilaj Al Jazayer",
-                "2099-12-01",
+                "2027-12-01",
                 "Beach chair"
         );
 
@@ -101,10 +100,11 @@ public class ReservationServiceTest {
         Reservation res = service.createReservation(
                 "Zainab",
                 "Bilaj Al Jazayer",
-                "2099-12-01",
+                "2027-12-01",
                 "Beach chair"
         );
 
+        assertNotNull(res);
         boolean confirmed = service.confirmReservation(res, true);
 
         assertTrue(confirmed);
@@ -125,10 +125,11 @@ public class ReservationServiceTest {
         Reservation res = service.createReservation(
                 "Zainab",
                 "Bilaj Al Jazayer",
-                "2099-12-01",
+                "2027-12-01",
                 "Beach chair"
         );
 
+        assertNotNull(res);
         boolean confirmed = service.confirmReservation(res, false);
 
         assertFalse(confirmed);
